@@ -1,0 +1,95 @@
+{
+  "_note": "Invented example. The task list: every task exactly once. Fields and rules in plan/README.md. Never delete; done = set done_on.",
+  "as_of": "2025-01-21",
+  "modules": [
+    {"id": "A1", "name": "Foundation: sign-in, database, skeleton", "short": "Foundation", "size": "M", "stage": "A", "state": null, "file": null, "note": "Completed."},
+    {"id": "A2", "name": "Customer management: list, create, duplicates, customer card", "short": "Customer management", "size": "L", "stage": "A", "state": null, "file": "plan/A2-customer-management.md", "note": "Sliced; duplicates wait for the domain expert's rule."},
+    {"id": "A3", "name": "Export and reports for the archive", "short": "Export", "size": "M", "stage": "A", "state": "open", "file": null, "note": null},
+    {"id": "B1", "name": "Roles and permissions for several staff members", "short": "Roles", "size": "M", "stage": "B", "state": "open", "file": null, "note": null},
+    {"id": "C1", "name": "Interface for third-party systems", "short": "Interface", "size": "L", "stage": "D", "state": "open", "file": null, "note": "Only after the milestone."}
+  ],
+  "tasks": [
+    {
+      "id": "A1.01", "nr": "A1.01", "title": "**Sign-in via one-time link**", "status": "done",
+      "done_on": "2025-01-08", "due": null, "who": ["builder", "reviewer"],
+      "assigned": "`builder` (M) → `reviewer` (sign-in)", "module": "A1", "block": "Block 1 · Access",
+      "done_when": "Link is valid for 15 minutes and only once; an expired link shows a clear sentence; test cases for both green.",
+      "size": "M", "depends_on": null, "note": "done 2025-01-08 with candidate 1.", "waiting": null,
+      "created": "2025-01-06", "description": null, "signoff": null, "journey": "none: skeleton, no journey created yet"
+    },
+    {
+      "id": "A1.02", "nr": "A1.02", "title": "Database skeleton and first migration", "status": "done",
+      "done_on": "2025-01-09", "due": null, "who": ["builder"],
+      "assigned": "`builder` (S)", "module": "A1", "block": "Block 2 · Data",
+      "done_when": "Migration runs through on an empty database; way back described.",
+      "size": "S", "depends_on": null, "note": "done 2025-01-09.", "waiting": null,
+      "created": "2025-01-06", "description": null, "signoff": null, "journey": "none: pure database work"
+    },
+    {
+      "id": "A2.01", "nr": "A2.01", "title": "**Customer list with search**", "status": "done",
+      "done_on": "2025-01-15", "due": null, "who": ["builder"],
+      "assigned": "`builder` (M)", "module": "A2", "block": "Block 1 · List",
+      "done_when": "Search by name and town, 1,000 entries in under a second, an empty list shows a hint.",
+      "size": "M", "depends_on": null, "note": "done 2025-01-15 with candidate 3.", "waiting": null,
+      "created": "2025-01-10", "description": null, "signoff": null, "journey": null
+    },
+    {
+      "id": "A2.02", "nr": "A2.02", "title": "Create and edit a customer", "status": "running",
+      "done_on": null, "due": null, "who": ["builder", "reviewer"],
+      "assigned": "`builder` (M) → `reviewer` (permissions)", "module": "A2", "block": "Block 1 · List",
+      "done_when": "Required fields validated, change logged, only the own company visible.",
+      "size": "M", "depends_on": "A2.01", "note": "running since 2025-01-20 (brief 7), worktree on its own branch.", "waiting": null,
+      "created": "2025-01-10", "description": null, "signoff": null, "journey": null
+    },
+    {
+      "id": "A2.03", "nr": "A2.03", "title": "Detect duplicates", "status": "waiting",
+      "done_on": null, "due": null, "who": ["builder"],
+      "assigned": "`product` rule → `builder` (M)", "module": "A2", "block": "Block 2 · Duplicates",
+      "done_when": "Two entries matching the same rule are shown as a possible duplicate, never merged automatically.",
+      "size": "M", "depends_on": null, "note": "open", "waiting": {"kind": "expert", "short": "What counts as the same customer? (questionnaire row 4)"},
+      "created": "2025-01-10", "description": null, "signoff": null, "journey": null
+    },
+    {
+      "id": "A2.03b", "nr": "A2.03b", "title": "Follow-up: warning when merging", "status": "open",
+      "done_on": null, "due": null, "who": ["builder"],
+      "assigned": "`builder` (S)", "module": "A2", "block": "Block 2 · Duplicates",
+      "done_when": "Before merging, the page says which details will be lost; cancel changes nothing.",
+      "size": "S", "depends_on": "A2.03", "note": "created from the reviewer note on A2.03.", "waiting": null,
+      "created": "2025-01-17", "description": null, "signoff": null, "journey": null
+    },
+    {
+      "id": "A2.04", "nr": "A2.04", "title": "**Customer card: look and order of the details**", "status": "open",
+      "done_on": null, "due": null, "who": ["you", "product"],
+      "assigned": "`product` preview → you sign off → `builder`", "module": "A2", "block": "Block 3 · Customer card",
+      "done_when": "Preview signed off; built as signed off; no horizontal scrolling on a phone.",
+      "size": "M", "depends_on": null, "note": "Preview is in the \"Sign-off\" tab.", "waiting": null,
+      "created": "2025-01-13", "description": null,
+      "signoff": {"file": "signoff/A2.04.html", "state": "open", "on": null, "note": "R1–R3, two questions", "title": "Customer card"},
+      "journey": null
+    },
+    {
+      "id": "a-20250111-01", "nr": "V-01", "title": "Import from a spreadsheet (CSV)", "status": "open",
+      "done_on": null, "due": null, "who": ["product"],
+      "assigned": null, "module": null, "block": null, "done_when": null,
+      "size": null, "depends_on": null, "note": "Backlog — not sliced.", "waiting": null,
+      "created": "2025-01-11", "description": "**Source:** the domain expert's wish in the first conversation. **Decision:** after A3. **Acceptance:** open.",
+      "signoff": null, "journey": null
+    },
+    {
+      "id": "a-20250112-01", "nr": "V-02", "title": "Renew the domain", "status": "waiting",
+      "done_on": null, "due": "2025-01-16", "who": ["you"],
+      "assigned": null, "module": null, "block": null, "done_when": null,
+      "size": null, "depends_on": null, "note": null, "waiting": {"kind": "owner", "short": "Confirm the renewal in the provider's account"},
+      "created": "2025-01-12", "description": "Deadline away from the computer. Done when the renewal is confirmed.",
+      "signoff": null, "journey": null
+    },
+    {
+      "id": "a-20250119-01", "nr": "V-03", "title": "Advisor's reply on retention periods", "status": "waiting",
+      "done_on": null, "due": "2025-07-02", "who": ["you"],
+      "assigned": null, "module": null, "block": null, "done_when": null,
+      "size": null, "depends_on": null, "note": "Question asked.", "waiting": {"kind": "advice", "short": "Question 3 in the question list"},
+      "created": "2025-01-19", "description": "Reply with a deadline. The lead enters the answer in `docs/decisions.md` and sets the item back to open.",
+      "signoff": null, "journey": null
+    }
+  ]
+}

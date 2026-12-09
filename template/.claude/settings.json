@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(./plan/check-plan.sh*)",
+      "Bash(./plan/pace.sh*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git restore*)",
+      "Bash(git stash*)",
+      "Bash(git branch*)",
+      "Bash(git merge main*)",
+      "Bash(git merge --no-edit main*)",
+      "Bash(git merge --abort*)",
+      "Bash(git merge-base*)",
+      "Bash(git worktree remove*)",
+      "Bash(git worktree prune*)",
+      "Bash(npm run check*)",
+      "Bash(npm run test*)",
+      "Bash(npm run build*)",
+      "Bash(npm run format*)",
+      "Bash(npm run db:start*)",
+      "Bash(npm run db:stop*)",
+      "Bash(npm run db:check*)",
+      "Bash(npm run db:migrate*)",
+      "Bash(npm run db:generate*)",
+      "Bash(npm run db:rollback*)",
+      "Bash(npm view*)",
+      "Bash(npm ls*)",
+      "Bash(npm audit*)",
+      "Bash(npm install*)",
+      "Bash(npm update*)",
+      "Bash(npx prisma validate*)",
+      "Bash(npx prisma generate*)",
+      "Bash(npx prisma format*)",
+      "Bash(npx prisma migrate dev*)",
+      "Bash(npx prisma migrate diff*)",
+      "Bash(npx prisma migrate status*)",
+      "Bash(npx vitest run*)",
+      "Bash(npx tsc --noEmit*)",
+      "Bash(npx prettier*)",
+      "Bash(npx eslint*)",
+      "Bash(docker compose up -d*)",
+      "Bash(docker compose stop*)",
+      "Bash(docker compose ps*)",
+      "Bash(docker exec project-db psql*)",
+      "Bash(docker rm -f reviewer-*)",
+      "Bash(docker rm -f builder-*)",
+      "Bash(docker network rm reviewer-*)",
+      "Bash(docker network rm builder-*)",
+      "Bash(docker volume rm reviewer-*)",
+      "Bash(docker volume rm builder-*)",
+      "Bash(rm -r app/.next*)",
+      "Bash(rm -r ./app/.next*)",
+      "Bash(rm -r .next*)",
+      "Bash(rm -r app/test-results*)",
+      "Bash(rm -r app/coverage*)",
+      "Bash(curl -s -X DELETE http://127.0.0.1:8025/api/v1/messages*)",
+      "Bash(~/code/project/docs/scripts/test-slot.sh *)",
+      "Bash(THROWAWAY_DB=* ~/code/project/docs/scripts/test-slot.sh *)",
+      "Bash(../docs/scripts/throwaway-db.sh *)",
+      "Bash(THROWAWAY_DB=* ../docs/scripts/throwaway-db.sh *)",
+      "Bash(free*)",
+      "Bash(cat /proc/meminfo*)",
+      "Bash(cat /proc/pressure/memory*)",
+      "Bash(memory_pressure*)",
+      "Bash(vm_stat*)",
+      "Bash(df -h*)"
+    ],
+    "deny": [
+      "Bash(git remote add*)",
+      "Bash(npx prisma db push*)",
+      "Bash(npx prisma migrate reset*)",
+      "Bash(docker compose down*)",
+      "Bash(rm -rf*)",
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./app/.env)",
+      "Read(./app/.env.local)",
+      "Edit(./.env)",
+      "Edit(./app/.env)",
+      "Edit(./app/.env.local)",
+      "Bash(docker volume rm*project-db*)",
+      "Bash(docker rm*project-db*)",
+      "Bash(docker volume rm*project_*)",
+      "Bash(docker rm*project_*)"
+    ]
+  },
+  "disableClaudeAiConnectors": true,
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/plan-reminder.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/after-edit.sh",
+            "timeout": 90
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pre-commit.sh",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

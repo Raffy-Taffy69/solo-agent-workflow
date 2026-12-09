@@ -1,0 +1,51 @@
+# Serial lane of the batch run (docs/scripts/batch-run.sh).
+#
+# PRINCIPLE
+# The batch run splits all test files across several parallel vitest processes ("batches").
+# Some files do not tolerate that. They are listed here, one per line, path from <source-dir>/, after the #
+# the reason. These files do NOT run in the batches (--exclude there), but afterwards alone in
+# one vitest process ("serial lane"). The sum check counts them too. If a file is missing in the tree,
+# the batch run aborts before anything starts.
+#
+# Four reasons to be listed here:
+#
+# 1. DEV SERVER (mandatory, enforced by the script). Next allows exactly one
+#    dev server per folder (`next dev`); a second one ends with "Another next dev server is already
+#    running". Reason: in the first calibration run two batches with browser test files met, one
+#    waited 120 s and aborted in setup. Every test file that contains the start path of Next
+#    MUST be listed here: batch-run.sh searches for it before the start and aborts with rc=2 if one
+#    is missing (likewise if a helper file without .test.ts contains it). So never delete such a line
+#    as long as the file still starts the server.
+# 2. TIME COMPARISON. The file compares two measured times closely or has a tight
+#    upper bound. A precaution, not a proven error. If the measurement file (<log>/sl.json) shows that a
+#    file holds up under load too, the line can go.
+# 3. LOAD. The file exceeded the general timeout per case in the calibration run without measuring
+#    time itself. The limit is not raised; the file runs alone.
+# 4. LOCK. The file changes a shared table in a transaction (e.g. `ALTER TABLE …
+#    DROP CONSTRAINT`, exclusive lock until the rollback). Every other batch that reads or writes the
+#    table during that time waits — or exceeds its timeout.
+#
+# Before a file lands here: check whether it shares a fixed port, a
+# test mailbox, a file in the tree or a queue with others. That would be a bug in the
+# test file, not a reason for the serial lane. What they may share here is the folder
+# (reason 1), the machine (reasons 2 and 3) and the database (reason 4).
+#
+# ADJUST: the list below is an invented example. Start empty for your own project;
+# batch-run.sh reports every test file with dev server that is missing here on the first run.
+# For maintenance: after the # it says since which slice the line is there (e.g. "since A2.01").
+
+# --- 1. Dev server in the tree ---
+tests/login-browser.test.ts                 # dev server
+tests/customer-list-browser.test.ts         # dev server (since A2.01)
+tests/invoice-view-browser.test.ts          # dev server (aborted in the calibration run)
+tests/small-run.test.ts                     # loads the helper file with the start path, starts nothing
+
+# --- 2. Time comparison ---
+src/lib/failed-attempts.test.ts             # ratio of two medians must be between 0.6 and 1.4
+tests/search-response-time.test.ts          # response under 500 ms
+
+# --- 3. Load ---
+src/lib/session-check.test.ts               # calibration run: many cases over the timeout (password check per case)
+
+# --- 4. Lock ---
+src/lib/customer-import.test.ts             # ALTER TABLE "Customer" DROP CONSTRAINT (exclusive lock on Customer)

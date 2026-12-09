@@ -1,0 +1,6 @@
+{
+  "name": "pipeline-board",
+  "version": "0.5.2",
+  "description": "Side panel \"Pipeline\", opens at start (/board opens it again). Head card of the lead with context until handover, compactions, cost (estimate) and subscription limits; each own agent as a card with ticking clock, current tool and phase bar (builder: brief → tree → built → test run → report; reviewer: reading → probing → counter-check → report); plus Now · Waiting · Done: batch-run lanes, agents of other sessions, test slots, builder branches and the second machine. Read only; the single exception is git fetch of the ref mac/result, at most every 90 s and only while the panel is open. Paths: hooks/config.ts.",
+  "types": "./types/index.d.ts"
+}

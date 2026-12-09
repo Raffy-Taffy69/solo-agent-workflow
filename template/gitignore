@@ -1,0 +1,26 @@
+# Template for .gitignore in the project folder — copy as `.gitignore` (docs/setup.md §3 in the package).
+# Applies from adoption stage 1: the commit hook against credentials only comes in stage 4; until then only this file protects.
+
+# Credentials never belong in the repo
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencies and build output (ADJUST: to the stack)
+node_modules/
+dist/
+.next/
+coverage/
+test-results/
+__pycache__/
+
+# Marker of the plan guard: when the plan was last published.
+# Local per machine, because git does not keep modification times.
+plan/.plan-published
+
+# Notes folder of the agent runs — never commit
+scratchpad/
+
+# Operating system
+.DS_Store

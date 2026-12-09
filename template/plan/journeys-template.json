@@ -1,0 +1,21 @@
+{
+  "_note": "Template for plan/journeys.json — rename it only once the first journey exists (docs/workflow.md §7). As soon as plan/journeys.json exists, plan/check-plan.sh requires the field journey on every slice created on or after JOURNEY_CUTOFF. Invented example.",
+  "journeys": [
+    {
+      "nr": "W2",
+      "title": "Create a customer and find them again",
+      "state": "draft",
+      "cadence": "candidate",
+      "prerequisites": ["two sample tenants", "dev server", "local mail catcher"],
+      "file": "<source-dir>/tests/journeys/W2.journey.ts"
+    }
+  ],
+  "branches": [
+    {
+      "id": "2.01",
+      "journey": "W2",
+      "title": "Search without hits shows the empty state",
+      "state": "draft"
+    }
+  ]
+}

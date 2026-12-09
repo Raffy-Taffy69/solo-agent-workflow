@@ -1,0 +1,6 @@
+{
+  "name": "limit-band",
+  "version": "0.1.0",
+  "description": "Band above the input: context fill with a handover from 250k tokens and the usage limits the account reports; notice at 80% and 90%.",
+  "types": "./types/index.d.ts"
+}

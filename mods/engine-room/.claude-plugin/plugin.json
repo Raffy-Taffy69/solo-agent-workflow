@@ -1,0 +1,5 @@
+{
+  "name": "engine-room",
+  "version": "0.1.0",
+  "description": "Status line for the work machine (Windows with WSL): Windows commit charge, free WSL memory, dev server, busy test slots, orphaned next-server processes. /engine shows everything in detail, /engine cleanup stops only the listed orphans. Paths and port: hooks/config.ts."
+}

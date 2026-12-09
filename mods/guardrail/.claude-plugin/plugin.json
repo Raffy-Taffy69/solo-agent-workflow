@@ -1,0 +1,5 @@
+{
+  "name": "guardrail",
+  "version": "0.3.0",
+  "description": "Blocks three kinds of dangerous Bash commands, with a reason and a safe way: pkill/pgrep -f (also in agents); only in the main session git merge/pull/checkout/switch/rebase/reset --hard/stash pop|apply while a test slot checks the main directory, and git push main without a matching candidate branch. Errors let commands through. Switch: /guardrail. Paths: hooks/config.ts."
+}

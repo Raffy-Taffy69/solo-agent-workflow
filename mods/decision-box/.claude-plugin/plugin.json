@@ -1,0 +1,6 @@
+{
+  "name": "decision-box",
+  "version": "0.1.0",
+  "description": "Band above the input: how many tasks in the project plan wait for the owner's decision; /signoff lists them and lets Claude present them as a choice menu. Paths: hooks/config.ts.",
+  "types": "./types/index.d.ts"
+}

@@ -1,0 +1,31 @@
+<meta charset="utf-8">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-off A2.04 · Customer card</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;margin:24px;color:#1b1822;background:#f4f1ec}
+.rule{background:#fff;border:1px solid #ddd;border-radius:10px;padding:10px 14px;margin:8px 0;max-width:760px}
+.rule b{display:block}.buttons button{margin-right:6px}
+textarea{width:100%;max-width:760px;height:60px}
+</style></head><body>
+<h1>A2.04 · Customer card</h1>
+<p class="lede">Invented example: this is what a preview for sign-off looks like. One rule at a time, each "fits" or "change", then copy the answer at the bottom.</p>
+<div class="rule" data-r="R1"><b>R1 · Name and town are at the top, large.</b><span class="buttons"><button>fits</button><button>change</button></span></div>
+<div class="rule" data-r="R2"><b>R2 · Phone and e-mail can be tapped.</b><span class="buttons"><button>fits</button><button>change</button></span></div>
+<div class="rule" data-r="R3"><b>R3 · Notes are at the bottom, collapsed.</b><span class="buttons"><button>fits</button><button>change</button></span></div>
+<h2>What it does not do</h2>
+<p>N1 · no editing directly in the card (that is A2.02).</p>
+<p><button id="copy">Copy answer</button></p>
+<textarea id="answer" readonly></textarea>
+<script>
+const choice = {};
+document.querySelectorAll('.rule').forEach(r => r.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  choice[r.dataset.r] = b.textContent; r.style.borderColor = b.textContent === 'fits' ? '#1f7a3d' : '#b26a00';
+})));
+document.getElementById('copy').addEventListener('click', () => {
+  const t = 'A2.04: ' + Object.entries(choice).map(([r, w]) => r + ' ' + w).join(' · ');
+  const f = document.getElementById('answer'); f.value = t; f.select();
+  try { navigator.clipboard.writeText(t); } catch (e) {}
+});
+</script>
+</body></html>

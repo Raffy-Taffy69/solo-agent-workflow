@@ -1,0 +1,604 @@
+<meta charset="utf-8">
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>solo-agent-workflow — lead and agents · overview</title>
+<style>
+:root{
+  --bg:#f6f5f1; --surface:#ffffff; --text:#1d1f23; --muted:#5d6470; --line:#d9d6cd;
+  --accent:#2f5d8a; --accent-soft:#e4edf6; --green:#2f7a4f; --green-soft:#e3f1e8;
+  --orange:#a8611a; --orange-soft:#f8ecdd; --red:#a63d3d; --red-soft:#f6e3e3;
+  --violet:#6a4c93; --violet-soft:#eee8f6; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#17191d; --surface:#20232a; --text:#e7e6e1; --muted:#a3a9b3; --line:#3a3e47;
+    --accent:#8db6e0; --accent-soft:#24344a; --green:#7cc79a; --green-soft:#1f3529;
+    --orange:#e0a66a; --orange-soft:#3b2c1b; --red:#e39191; --red-soft:#3d2224;
+    --violet:#b9a1e0; --violet-soft:#2f2740;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 24px 80px}
+header.top{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:12px}
+.eyebrow{font:600 .75rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:2.1rem;line-height:1.15;margin:.4em 0 .3em;letter-spacing:-.01em}
+h2{font-size:1.35rem;margin:56px 0 6px;letter-spacing:-.005em}
+h2 .nr{font:600 .8rem var(--mono);color:var(--muted);margin-right:10px}
+p.lede{color:var(--muted);margin:0 0 18px;max-width:72ch}
+p{max-width:75ch}
+code{font-family:var(--mono);font-size:.86em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+nav.toc a{font-size:.85rem;color:var(--text);text-decoration:none;border:1px solid var(--line);background:var(--surface);padding:4px 10px;border-radius:999px}
+nav.toc a:hover{border-color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
+.figure svg{display:block;width:100%;height:auto;min-width:760px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--text)}
+svg .small{font-size:11px;fill:var(--muted)}
+svg .mono{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+svg .bold{font-weight:650}
+svg .box{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+svg .human{fill:var(--orange-soft);stroke:var(--orange);stroke-width:1.4}
+svg .lead{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+svg .agent{fill:var(--surface);stroke:var(--accent);stroke-width:1.1}
+svg .fable{fill:var(--violet-soft);stroke:var(--violet);stroke-width:1.1}
+svg .file{fill:var(--bg);stroke:var(--line);stroke-width:1;stroke-dasharray:4 3}
+svg .green{fill:var(--green-soft);stroke:var(--green);stroke-width:1.2}
+svg .red{fill:var(--red-soft);stroke:var(--red);stroke-width:1.2}
+svg .arrow{stroke:var(--muted);stroke-width:1.4;fill:none}
+svg .arrow-accent{stroke:var(--accent);stroke-width:1.6;fill:none}
+svg .arrow-red{stroke:var(--red);stroke-width:1.3;fill:none;stroke-dasharray:5 4}
+svg .tip{fill:var(--muted)} svg .tip-accent{fill:var(--accent)} svg .tip-red{fill:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font:600 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-block;font:600 .72rem var(--mono);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.m-opus{background:var(--accent-soft);color:var(--accent)}
+.m-fable{background:var(--violet-soft);color:var(--violet)}
+.m-sonnet{background:var(--green-soft);color:var(--green)}
+.m-none{background:var(--red-soft);color:var(--red)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.mod h3{margin:0 0 4px;font:650 .98rem var(--mono)}
+.mod p{margin:0;font-size:.92rem}
+.mod .reason{color:var(--muted);font-size:.84rem;margin-top:8px}
+.note{border-left:3px solid var(--orange);background:var(--orange-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;max-width:80ch}
+.tree{font:13px/1.6 var(--mono);white-space:pre;overflow-x:auto;margin:0}
+.tree b{color:var(--accent);font-weight:600}
+.tree i{color:var(--muted);font-style:normal}
+.rules{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:14px}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.9rem}
+.rule b{display:block;margin-bottom:2px}
+footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+
+<header class="top">
+  <div class="eyebrow">solo-agent-workflow · starter package</div>
+  <h1>One human, one lead, many agents</h1>
+  <p class="lede">This template sets up a way of working with Claude Code: the <b>owner</b>
+  decides, the main session — the <b>lead</b> — hands the work to specialised
+  <b>agents</b>, and every slice takes a fixed path from the idea to the main branch. Everything
+  here is neutral, the examples are invented. Setup: <code>docs/setup.md</code>.</p>
+  <nav class="toc">
+    <a href="#roles">Roles</a><a href="#path">Path of a slice</a><a href="#models">Models</a>
+    <a href="#mods">Mods</a><a href="#plan">Project plan</a><a href="#day">Working day</a>
+    <a href="#security">Security per OWASP</a><a href="#principles">Principles</a><a href="#stages">Introduction in stages</a><a href="#package">What is in the package</a>
+  </nav>
+</header>
+
+<!-- ============================================================ ROLES -->
+<h2 id="roles"><span class="nr">01</span>Who does what</h2>
+<p class="lede">The owner talks only to the lead. The lead does not build itself, it
+orchestrates. Agents get a brief as a file and deliver a report with a fixed first
+line. A second machine is optional and talks via a git branch, the mailbox.</p>
+<div class="figure">
+<svg viewBox="0 0 1000 520" role="img" aria-label="Roles: owner, lead, agents, steering files, second machine">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="tip"/></marker>
+    <marker id="ah-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="tip-accent"/></marker>
+  </defs>
+
+  <!-- Owner -->
+  <rect x="330" y="14" width="340" height="70" rx="12" class="human"/>
+  <text x="500" y="44" text-anchor="middle" class="bold" font-size="17">Owner</text>
+  <text x="500" y="66" text-anchor="middle" class="small">decides scope, money, design, legal matters, deletion</text>
+
+  <!-- Arrows owner <-> lead -->
+  <path d="M470 84 L470 150" class="arrow-accent" marker-end="url(#ah-accent)"/>
+  <path d="M530 150 L530 84" class="arrow-accent" marker-end="url(#ah-accent)"/>
+  <text x="462" y="122" text-anchor="end" class="small">request, approval</text>
+  <text x="538" y="122" class="small">questions as a choice, result</text>
+
+  <!-- Lead -->
+  <rect x="340" y="150" width="320" height="92" rx="14" class="lead"/>
+  <text x="500" y="182" text-anchor="middle" class="bold" font-size="18">Lead</text>
+  <text x="500" y="204" text-anchor="middle" class="small">main session · writes briefs, starts runs,</text>
+  <text x="500" y="222" text-anchor="middle" class="small">reads line 1 of reports, builds candidates, merges</text>
+
+  <!-- Steering files -->
+  <rect x="740" y="140" width="240" height="112" rx="10" class="file"/>
+  <text x="760" y="164" class="bold" font-size="13">Steering files</text>
+  <text x="760" y="186" class="mono">docs/status.md    item 0</text>
+  <text x="760" y="204" class="mono">docs/decisions.md decisions</text>
+  <text x="760" y="222" class="mono">plan/tasks.json</text>
+  <text x="760" y="240" class="mono">commit = log</text>
+  <path d="M660 196 L736 196" class="arrow" marker-end="url(#ah)"/>
+  <text x="698" y="188" text-anchor="middle" class="small">keeps</text>
+
+  <!-- Second machine -->
+  <rect x="20" y="140" width="230" height="112" rx="10" class="box"/>
+  <text x="40" y="166" class="bold" font-size="14">Second machine</text>
+  <text x="40" y="188" class="small">optional, own session</text>
+  <text x="40" y="206" class="small">own slices or candidates</text>
+  <text x="40" y="232" class="mono">docs/post.sh</text>
+  <path d="M254 186 L336 186" class="arrow" marker-end="url(#ah)"/>
+  <path d="M336 210 L254 210" class="arrow" marker-end="url(#ah)"/>
+  <text x="295" y="178" text-anchor="middle" class="small">mailbox</text>
+  <text x="295" y="230" text-anchor="middle" class="small">git branch</text>
+
+  <!-- Distribution -->
+  <path d="M500 242 L500 290" class="arrow" />
+  <path d="M95 290 L905 290" class="arrow"/>
+  <text x="512" y="270" class="small">brief as a file → report under work/&lt;agent&gt;/</text>
+
+  <!-- Agents -->
+  <g>
+    <path d="M95 290 L95 318" class="arrow" marker-end="url(#ah)"/>
+    <rect x="20" y="320" width="150" height="98" rx="10" class="agent"/>
+    <text x="95" y="346" text-anchor="middle" class="bold">product</text>
+    <text x="95" y="366" text-anchor="middle" class="small">plans slices,</text>
+    <text x="95" y="382" text-anchor="middle" class="small">acceptance criteria,</text>
+    <text x="95" y="398" text-anchor="middle" class="small">drafts</text>
+  </g>
+  <g>
+    <path d="M230 290 L230 318" class="arrow" marker-end="url(#ah)"/>
+    <rect x="180" y="320" width="140" height="98" rx="10" class="fable"/>
+    <text x="250" y="346" text-anchor="middle" class="bold">architect</text>
+    <text x="250" y="366" text-anchor="middle" class="small">technical forks,</text>
+    <text x="250" y="382" text-anchor="middle" class="small">no code</text>
+  </g>
+  <g>
+    <path d="M395 290 L395 318" class="arrow" marker-end="url(#ah)"/>
+    <rect x="330" y="320" width="130" height="98" rx="10" class="agent"/>
+    <text x="395" y="346" text-anchor="middle" class="bold">builder</text>
+    <text x="395" y="366" text-anchor="middle" class="small">builds in its own</text>
+    <text x="395" y="382" text-anchor="middle" class="small">worktree,</text>
+    <text x="395" y="398" text-anchor="middle" class="small">counter-check</text>
+  </g>
+  <g>
+    <path d="M530 290 L530 318" class="arrow" marker-end="url(#ah)"/>
+    <rect x="470" y="320" width="120" height="98" rx="10" class="agent"/>
+    <text x="530" y="346" text-anchor="middle" class="bold">app</text>
+    <text x="530" y="366" text-anchor="middle" class="small">builds the mobile</text>
+    <text x="530" y="382" text-anchor="middle" class="small">app (optional)</text>
+  </g>
+  <g>
+    <path d="M665 290 L665 318" class="arrow" marker-end="url(#ah)"/>
+    <rect x="600" y="320" width="130" height="98" rx="10" class="agent"/>
+    <text x="665" y="346" text-anchor="middle" class="bold">reviewer</text>
+    <text x="665" y="366" text-anchor="middle" class="small">tries to break it,</text>
+    <text x="665" y="382" text-anchor="middle" class="small">judges with classes,</text>
+    <text x="665" y="398" text-anchor="middle" class="small">changes no code</text>
+  </g>
+  <g>
+    <path d="M790 290 L790 318" class="arrow" marker-end="url(#ah)"/>
+    <rect x="740" y="320" width="100" height="98" rx="10" class="fable"/>
+    <text x="790" y="346" text-anchor="middle" class="bold">legal</text>
+    <text x="790" y="366" text-anchor="middle" class="small">legal questions,</text>
+    <text x="790" y="382" text-anchor="middle" class="small">not a lawyer</text>
+  </g>
+  <g>
+    <path d="M905 290 L905 318" class="arrow" marker-end="url(#ah)"/>
+    <rect x="850" y="320" width="130" height="98" rx="10" class="fable"/>
+    <text x="915" y="346" text-anchor="middle" class="bold">consultant</text>
+    <text x="915" y="366" text-anchor="middle" class="small">fresh view,</text>
+    <text x="915" y="382" text-anchor="middle" class="small">second opinion</text>
+  </g>
+
+  <!-- Legend -->
+  <rect x="20" y="452" width="16" height="16" rx="4" class="human"/><text x="44" y="465" class="small">Human</text>
+  <rect x="120" y="452" width="16" height="16" rx="4" class="lead"/><text x="144" y="465" class="small">Lead (Opus)</text>
+  <rect x="260" y="452" width="16" height="16" rx="4" class="agent"/><text x="284" y="465" class="small">Agent on Opus</text>
+  <rect x="400" y="452" width="16" height="16" rx="4" class="fable"/><text x="424" y="465" class="small">Agent on Fable (rare, wide impact)</text>
+  <rect x="640" y="452" width="16" height="16" rx="4" class="file"/><text x="664" y="465" class="small">File in the project</text>
+  <text x="20" y="494" class="small">Agents exist only if the session starts in the project folder (they live in .claude/agents/).</text>
+  <text x="20" y="512" class="small">Routine work — building a candidate, merging, updating the plan — the lead hands to subagents.</text>
+</svg>
+</div>
+
+<!-- ============================================================ PATH -->
+<h2 id="path"><span class="nr">02</span>The path of a slice</h2>
+<p class="lede">A slice is the smallest planned task (a number like <code>A2.01</code>). It always
+takes the same path. Red at any point means: back, not forward. In detail in
+<code>template/docs/workflow.md</code>.</p>
+<div class="figure">
+<svg viewBox="0 0 1000 400" role="img" aria-label="Flow: slice planning, brief, builder, counter-check, reviewer, candidate, batch run, journeys, merge, plan and decision log">
+  <defs>
+    <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="tip"/></marker>
+    <marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="tip-red"/></marker>
+  </defs>
+  <!-- Row 1 -->
+  <rect x="20" y="30" width="160" height="92" rx="10" class="fable"/>
+  <text x="100" y="56" text-anchor="middle" class="bold">1 · Planning</text>
+  <text x="100" y="76" text-anchor="middle" class="small">product / architect</text>
+  <text x="100" y="94" text-anchor="middle" class="small">"done when", size,</text>
+  <text x="100" y="110" text-anchor="middle" class="small">field journey</text>
+  <path d="M182 76 L214 76" class="arrow" marker-end="url(#ah2)"/>
+
+  <rect x="216" y="30" width="160" height="92" rx="10" class="lead"/>
+  <text x="296" y="56" text-anchor="middle" class="bold">2 · Brief</text>
+  <text x="296" y="76" text-anchor="middle" class="small">as a file, committed</text>
+  <text x="296" y="94" text-anchor="middle" class="small">before the start</text>
+  <text x="296" y="110" text-anchor="middle" class="mono">work/lead/</text>
+  <path d="M378 76 L410 76" class="arrow" marker-end="url(#ah2)"/>
+
+  <rect x="412" y="30" width="170" height="92" rx="10" class="agent"/>
+  <text x="497" y="56" text-anchor="middle" class="bold">3 · builder</text>
+  <text x="497" y="76" text-anchor="middle" class="small">own worktree,</text>
+  <text x="497" y="94" text-anchor="middle" class="small">own throwaway DB,</text>
+  <text x="497" y="110" text-anchor="middle" class="small">test slot</text>
+  <path d="M584 76 L616 76" class="arrow" marker-end="url(#ah2)"/>
+
+  <rect x="618" y="30" width="170" height="92" rx="10" class="red"/>
+  <text x="703" y="56" text-anchor="middle" class="bold">4 · Counter-check</text>
+  <text x="703" y="76" text-anchor="middle" class="small">remove the safeguard,</text>
+  <text x="703" y="94" text-anchor="middle" class="small">see red, put it back</text>
+  <text x="703" y="110" text-anchor="middle" class="small">"never red = checks nothing"</text>
+  <path d="M790 76 L822 76" class="arrow" marker-end="url(#ah2)"/>
+
+  <rect x="824" y="30" width="156" height="92" rx="10" class="agent"/>
+  <text x="902" y="56" text-anchor="middle" class="bold">5 · reviewer</text>
+  <text x="902" y="76" text-anchor="middle" class="small">only when needed:</text>
+  <text x="902" y="94" text-anchor="middle" class="small">permissions, money, files,</text>
+  <text x="902" y="110" text-anchor="middle" class="small">tenants …</text>
+
+  <!-- Turn -->
+  <path d="M902 124 L902 170 L100 170 L100 206" class="arrow" marker-end="url(#ah2)"/>
+  <text x="500" y="162" text-anchor="middle" class="small">built (not only after the verdict) → into the next candidate</text>
+
+  <!-- Row 2 -->
+  <rect x="20" y="208" width="160" height="92" rx="10" class="lead"/>
+  <text x="100" y="234" text-anchor="middle" class="bold">6 · Candidate</text>
+  <text x="100" y="254" text-anchor="middle" class="small">main + up to 6 branches,</text>
+  <text x="100" y="272" text-anchor="middle" class="small">at most 3 migrations</text>
+  <text x="100" y="290" text-anchor="middle" class="mono">candidate/&lt;n&gt;</text>
+  <path d="M182 254 L214 254" class="arrow" marker-end="url(#ah2)"/>
+
+  <rect x="216" y="208" width="160" height="92" rx="10" class="box"/>
+  <text x="296" y="234" text-anchor="middle" class="bold">7 · Batch run</text>
+  <text x="296" y="254" text-anchor="middle" class="small">full run, distributed,</text>
+  <text x="296" y="272" text-anchor="middle" class="small">own DB per lane,</text>
+  <text x="296" y="290" text-anchor="middle" class="small">sum check</text>
+  <path d="M378 254 L410 254" class="arrow" marker-end="url(#ah2)"/>
+
+  <rect x="412" y="208" width="170" height="92" rx="10" class="box"/>
+  <text x="497" y="234" text-anchor="middle" class="bold">8 · Journeys</text>
+  <text x="497" y="254" text-anchor="middle" class="small">whole flows in the browser,</text>
+  <text x="497" y="272" text-anchor="middle" class="small">stations with "red means",</text>
+  <text x="497" y="290" text-anchor="middle" class="small">always a separation station</text>
+  <path d="M584 254 L616 254" class="arrow" marker-end="url(#ah2)"/>
+
+  <rect x="618" y="208" width="170" height="92" rx="10" class="green"/>
+  <text x="703" y="234" text-anchor="middle" class="bold">9 · Merge</text>
+  <text x="703" y="254" text-anchor="middle" class="small">skill /merge,</text>
+  <text x="703" y="272" text-anchor="middle" class="small">migration, counter-run</text>
+  <text x="703" y="290" text-anchor="middle" class="mono">→ main</text>
+  <path d="M790 254 L822 254" class="arrow" marker-end="url(#ah2)"/>
+
+  <rect x="824" y="208" width="156" height="92" rx="10" class="file"/>
+  <text x="902" y="234" text-anchor="middle" class="bold">10 · Update</text>
+  <text x="902" y="254" text-anchor="middle" class="small">plan: done</text>
+  <text x="902" y="272" text-anchor="middle" class="small">decision log: one line</text>
+  <text x="902" y="290" text-anchor="middle" class="small">/project-plan</text>
+
+  <!-- Red paths -->
+  <path d="M296 302 L296 340 L100 340 L100 304" class="arrow-red" marker-end="url(#ah-red)"/>
+  <text x="310" y="336" class="small">red: discard the candidate, main stays untouched, halve it and start again</text>
+  <text x="20" y="370" class="small">reviewer classes: "holds" → follow-up at once (A2.01a) · "before production" → own slice with a gate · "note" → collection item.</text>
+  <text x="20" y="388" class="small">After the second follow-up (A2.01c) the lead decides explicitly: close, collect or continue.</text>
+</svg>
+</div>
+<p style="margin-top:14px">Every report starts with a fixed line that the lead and the mods read:</p>
+<div class="card" style="font:13px/1.7 var(--mono);overflow-x:auto;white-space:pre">RESULT: DONE · commit abc1234 · run green (6/48) · counter-check 3 red · migration no · reviewer needed: yes
+VERDICT: APPROVE WITH CONDITIONS · commit abc1234 · holds candidate: no · conditions: 2 (to: 0 · gate: 0 · note: 2)</div>
+
+<!-- ============================================================ MODELS -->
+<h2 id="models"><span class="nr">03</span>Which model when</h2>
+<p class="lede">Opus is the default. Fable only where a run is rare, has wide impact and needs
+judgement rather than diligence. Sonnet only narrowly and with a duty of evidence. A model in the
+call beats the frontmatter. Source: <code>template/docs/models.md</code>.</p>
+<table>
+  <thead><tr><th>Role / task</th><th>Model</th><th>Where set</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Lead (main session)</td><td><span class="badge m-opus">Opus</span></td><td>session</td><td>overview, order, approvals — needs depth, runs long</td></tr>
+    <tr><td><code>builder</code>, <code>app</code></td><td><span class="badge m-opus">Opus</span></td><td>frontmatter</td><td>code with a check chain; aborted runs cost more than the model</td></tr>
+    <tr><td><code>builder</code> size S without risk</td><td><span class="badge m-sonnet">Sonnet</span></td><td>only in the call</td><td>about a third cheaper — only with its own check result, a red counter-check, a green format and type run</td></tr>
+    <tr><td><code>reviewer</code> first review</td><td><span class="badge m-opus">Opus</span></td><td>frontmatter</td><td>this is where things get broken, not just read</td></tr>
+    <tr><td><code>reviewer</code> re-check of conditions</td><td><span class="badge m-sonnet">Sonnet</span></td><td>in the call</td><td>narrowly scoped, the finding already exists</td></tr>
+    <tr><td><code>product</code> design, slice planning</td><td><span class="badge m-opus">Opus</span></td><td>frontmatter</td><td>effect and scope</td></tr>
+    <tr><td><code>product</code> small research</td><td><span class="badge m-sonnet">Sonnet</span></td><td>in the call</td><td>pure fact-finding</td></tr>
+    <tr><td><code>architect</code>, <code>legal</code>, <code>consultant</code></td><td><span class="badge m-fable">Fable</span></td><td>frontmatter</td><td>rare, wide impact, judgement on trade-offs — not for checking</td></tr>
+    <tr><td>Decisions during absence</td><td><span class="badge m-fable">Fable</span> as <code>consultant</code></td><td>brief per absence</td><td>only reversible matters and wordings; money, legal, scope, deletion go on the morning list</td></tr>
+    <tr><td>Other vendors' models</td><td><span class="badge m-none">none</span></td><td>—</td><td>tried and dropped: every outside finding costs re-checking</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ MODS -->
+<h2 id="mods"><span class="nr">04</span>Mods — what Claude Code shows in addition</h2>
+<p class="lede">Six small plugins. They mostly only read; each one was built because of a real
+incident. Setup and couplings: <code>mods/README.md</code>.</p>
+<div class="grid">
+  <div class="card mod"><h3>pipeline-board</h3><p>Sidebar (<code>/board</code>): every agent as a card with clock, tool and phase, plus batch runs, test slots, branches and the second machine.</p><p class="reason">Reason: with many agents in parallel you could not see who was working and who was silently stuck.</p></div>
+  <div class="card mod"><h3>limit-band</h3><p>Band above the input: context fill up to the handover threshold and usage limits; from the threshold on, Claude writes a handover.</p><p class="reason">Reason: at <code>/clear</code>, status and open threads got lost.</p></div>
+  <div class="card mod"><h3>agent-alarm</h3><p>Notice and sound as soon as a report has its result line; reports "probably stuck" by a fixed rule.</p><p class="reason">Reason: a waiting agent hung silently for hours, finished reports went unnoticed.</p></div>
+  <div class="card mod"><h3>decision-box</h3><p>Band "◆ n waiting for you": counts slices with <code>waiting.kind = "owner"</code> or an open sign-off; <code>/signoff</code> presents them as a choice menu.</p><p class="reason">Reason: the owner's decisions got lost in the plan.</p></div>
+  <div class="card mod"><h3>guardrail</h3><p>Blocks <code>pkill -f</code>, git commands that swap files in the main directory during a test run, and pushing unchecked code — with a reason and a safe way.</p><p class="reason">Reason: <code>pkill -f</code> ended its own session; a checkout swapped the files under a running test.</p></div>
+  <div class="card mod"><h3>engine-room</h3><p>Status line: commit charge, free memory, dev server, busy test slots, orphaned servers. Windows with WSL only.</p><p class="reason">Reason: WSL crashed because the commit charge ran into its limit.</p></div>
+</div>
+
+<!-- ============================================================ PLAN -->
+<h2 id="plan"><span class="nr">05</span>The project plan</h2>
+<p class="lede">A single task list from which an HTML page is built and published to a fixed
+address. Rules: <code>template/plan/README.md</code>.</p>
+<div class="figure">
+<svg viewBox="0 0 1000 300" role="img" aria-label="Plan structure: sources, build, result, check">
+  <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="tip"/></marker></defs>
+  <text x="20" y="22" class="mono">SOURCES (by hand, lead only)</text>
+  <rect x="20" y="34" width="260" height="128" rx="10" class="lead"/>
+  <text x="36" y="60" class="bold">plan/tasks.json</text>
+  <text x="36" y="82" class="small">modules (A1, A2 … per stage, S·M·L·XL)</text>
+  <text x="36" y="100" class="small">slice A2.03 · follow-up A2.03b</text>
+  <text x="36" y="118" class="small">backlog and deadlines V-01</text>
+  <text x="36" y="136" class="small">status · waiting {kind, short} · signoff</text>
+  <text x="36" y="154" class="small">journey · done_when · done_on</text>
+  <rect x="20" y="176" width="260" height="40" rx="8" class="file"/>
+  <text x="36" y="201" class="mono">header.html · reports/ · signoff/</text>
+
+  <path d="M282 120 L354 120" class="arrow" marker-end="url(#ah3)"/>
+  <rect x="356" y="78" width="200" height="84" rx="10" class="box"/>
+  <text x="456" y="106" text-anchor="middle" class="bold">build-plan.py</text>
+  <text x="456" y="126" text-anchor="middle" class="small">configuration in the header:</text>
+  <text x="456" y="144" text-anchor="middle" class="small">stages, milestone, waiting kinds</text>
+  <path d="M558 120 L630 120" class="arrow" marker-end="url(#ah3)"/>
+
+  <rect x="632" y="34" width="348" height="182" rx="10" class="green"/>
+  <text x="650" y="60" class="bold">project-plan.html — tabs</text>
+  <text x="650" y="84" class="small">Plan: key figures, deadlines, module board, backlog</text>
+  <text x="650" y="104" class="small">Sign-off: previews before building</text>
+  <text x="650" y="124" class="small">Reports: night, day, sign-off list</text>
+  <text x="650" y="144" class="small">Start path: who blocks (agents · you · domain expert)</text>
+  <text x="650" y="164" class="small">Tasks: search and filter</text>
+  <text x="650" y="190" class="small">at the top: "Since your last visit"</text>
+
+  <rect x="356" y="236" width="300" height="50" rx="8" class="box"/>
+  <text x="372" y="258" class="mono">check-plan.sh</text>
+  <text x="372" y="276" class="small">form + "is the publication out of date?"</text>
+  <path d="M660 260 L720 260" class="arrow" marker-end="url(#ah3)"/>
+  <text x="728" y="256" class="small">Stop hook reminds once per session</text>
+  <text x="728" y="274" class="mono">pace.sh → progress without hours</text>
+</svg>
+</div>
+<table style="margin-top:14px">
+  <thead><tr><th>waiting.kind</th><th>means</th><th>Group in the start path</th></tr></thead>
+  <tbody>
+    <tr><td><code>owner</code></td><td>decision, device, account — also counted by the decision box</td><td>Only you</td></tr>
+    <tr><td><code>expert</code></td><td>the most important outside person (questionnaire)</td><td>Waiting for the domain expert</td></tr>
+    <tr><td><code>external</code> · <code>advice</code></td><td>service provider, authority · legal or tax advice</td><td>Waiting for something else</td></tr>
+    <tr><td><code>slice</code> · <code>trigger</code> · <code>later</code></td><td>another slice first · first real occasion · deliberately postponed</td><td>Waiting for something else</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ DAY -->
+<h2 id="day"><span class="nr">06</span>A working day</h2>
+<p class="lede">From the start of a session to its end. Every step leaves a status you can read
+up on — that is why you can interrupt at any time.</p>
+<div class="figure">
+<svg viewBox="0 0 1000 250" role="img" aria-label="Working day from session start to session end">
+  <line x1="40" y1="70" x2="960" y2="70" class="arrow" stroke-width="2"/>
+  <g>
+    <circle cx="60" cy="70" r="11" class="lead"/><text x="60" y="74" text-anchor="middle" font-size="11" class="bold">1</text>
+    <text x="60" y="40" text-anchor="middle" class="bold" font-size="13">Start</text>
+    <text x="60" y="104" text-anchor="middle" class="mono">docs/status.md</text>
+    <text x="60" y="122" text-anchor="middle" class="small">read item 0</text>
+    <text x="60" y="138" text-anchor="middle" class="small">is a run still alive?</text>
+  </g>
+  <g>
+    <circle cx="205" cy="70" r="11" class="lead"/><text x="205" y="74" text-anchor="middle" font-size="11" class="bold">2</text>
+    <text x="205" y="40" text-anchor="middle" class="bold" font-size="13">Settle questions</text>
+    <text x="205" y="104" text-anchor="middle" class="mono">/signoff</text>
+    <text x="205" y="122" text-anchor="middle" class="small">present what waits</text>
+    <text x="205" y="138" text-anchor="middle" class="small">as a choice</text>
+  </g>
+  <g>
+    <circle cx="350" cy="70" r="11" class="lead"/><text x="350" y="74" text-anchor="middle" font-size="11" class="bold">3</text>
+    <text x="350" y="40" text-anchor="middle" class="bold" font-size="13">Briefs</text>
+    <text x="350" y="104" text-anchor="middle" class="small">as a file, with</text>
+    <text x="350" y="122" text-anchor="middle" class="small">territory table,</text>
+    <text x="350" y="138" text-anchor="middle" class="small">commit, start</text>
+  </g>
+  <g>
+    <circle cx="495" cy="70" r="11" class="agent"/><text x="495" y="74" text-anchor="middle" font-size="11" class="bold">4</text>
+    <text x="495" y="40" text-anchor="middle" class="bold" font-size="13">Runs</text>
+    <text x="495" y="104" text-anchor="middle" class="mono">/board</text>
+    <text x="495" y="122" text-anchor="middle" class="small">alarm reports done</text>
+    <text x="495" y="138" text-anchor="middle" class="small">read line 1</text>
+  </g>
+  <g>
+    <circle cx="640" cy="70" r="11" class="green"/><text x="640" y="74" text-anchor="middle" font-size="11" class="bold">5</text>
+    <text x="640" y="40" text-anchor="middle" class="bold" font-size="13">Candidate, merge</text>
+    <text x="640" y="104" text-anchor="middle" class="mono">/merge</text>
+    <text x="640" y="122" text-anchor="middle" class="small">after a green</text>
+    <text x="640" y="138" text-anchor="middle" class="small">batch run</text>
+  </g>
+  <g>
+    <circle cx="785" cy="70" r="11" class="file"/><text x="785" y="74" text-anchor="middle" font-size="11" class="bold">6</text>
+    <text x="785" y="40" text-anchor="middle" class="bold" font-size="13">Update</text>
+    <text x="785" y="104" text-anchor="middle" class="mono">/project-plan</text>
+    <text x="785" y="122" text-anchor="middle" class="small">after every finished</text>
+    <text x="785" y="138" text-anchor="middle" class="small">task</text>
+  </g>
+  <g>
+    <circle cx="930" cy="70" r="11" class="human"/><text x="930" y="74" text-anchor="middle" font-size="11" class="bold">7</text>
+    <text x="930" y="40" text-anchor="middle" class="bold" font-size="13">End</text>
+    <text x="930" y="104" text-anchor="middle" class="mono">/session-end</text>
+    <text x="930" y="122" text-anchor="middle" class="small">status, decisions,</text>
+    <text x="930" y="138" text-anchor="middle" class="small">plan, commit = log</text>
+  </g>
+  <rect x="300" y="170" width="640" height="62" rx="10" class="box"/>
+  <text x="318" y="194" class="bold" font-size="13">In between: context full? → handover before /clear</text>
+  <text x="318" y="216" class="small">open run, branch, worktree, report path and "how the new session checks it is still alive" into item 0.</text>
+  <text x="40" y="194" class="small">Loop 3 → 6 runs</text>
+  <text x="40" y="212" class="small">while slices are free.</text>
+</svg>
+</div>
+
+<!-- ============================================================ SECURITY -->
+<h2 id="security"><span class="nr">07</span>Security per OWASP</h2>
+<p class="lede">Checking is done against two open standards: <b>ASVS 5.0.0</b> for server and web,
+<b>MASVS 2.1.0</b> for the app. The standard is described in <code>template/docs/owasp.md</code>, the
+status per requirement is in <code>template/docs/security.md</code>. The full text comes from OWASP
+(<code>docs/setup.md</code>); it is not in the package.</p>
+<div class="figure">
+<svg viewBox="0 0 900 150" role="img" aria-label="ASVS 5.0.0: 345 requirements, of which 70 level 1, 183 level 2, 92 level 3">
+  <text x="20" y="24" class="bold">ASVS 5.0.0 · 17 chapters · 345 requirements</text>
+  <text x="880" y="24" class="small" text-anchor="end">own count · the project chooses the level</text>
+  <rect x="20" y="40" width="175" height="44" rx="6" class="green"/>
+  <rect x="195" y="40" width="459" height="44" rx="0" class="agent"/>
+  <rect x="654" y="40" width="226" height="44" rx="6" class="box"/>
+  <text x="34" y="60" class="bold">Level 1 · 70</text><text x="34" y="76" class="small">everywhere, right away</text>
+  <text x="209" y="60" class="bold">Level 2 · 183</text><text x="209" y="76" class="small">sign-in, permissions, tenants, money, files, sensitive data</text>
+  <text x="668" y="60" class="bold">Level 3 · 92</text><text x="668" y="76" class="small">not the goal</text>
+  <text x="20" y="114" class="small">Why level 1 alone is not enough: the chapter on logging and errors (V16) has no level-1 requirement,</text>
+  <text x="20" y="132" class="small">and tenant separation (8.4.1) is level 2.</text>
+</svg>
+</div>
+<p></p>
+<table>
+  <thead><tr><th>Slice touches …</th><th>ASVS chapters</th><th>App (MASVS)</th></tr></thead>
+  <tbody>
+    <tr><td>sign-in, session</td><td>V6, V7, 2.4, V16.3</td><td>AUTH, STORAGE</td></tr>
+    <tr><td>permissions, tenants</td><td>V8 (8.2.2, 8.4.1), 15.3.1</td><td>AUTH</td></tr>
+    <tr><td>input, business flow</td><td>V1, V2</td><td>CODE</td></tr>
+    <tr><td>money</td><td>V2.3, 2.4, V15.4, V11, V16</td><td>NETWORK</td></tr>
+    <tr><td>files</td><td>V5, 3.2.1</td><td>STORAGE, PLATFORM</td></tr>
+    <tr><td>especially sensitive data</td><td>V14, V11, 13.3, 16.2.5</td><td>STORAGE, CRYPTO, PRIVACY</td></tr>
+  </tbody>
+</table>
+<p class="lede" style="margin-top:8px">Excerpt; full table in <code>docs/owasp.md</code> §6. The mapping is an assessment, not from OWASP.</p>
+<div class="card" style="font:13px/1.7 var(--mono);overflow-x:auto;white-space:pre">| 8.2.2 (1) | a record only with permission for exactly it | met | lib/access.ts:31 | 4/4 green; filter removed → 4 red |
+[HIGH] lib/customers.ts:58 — search does not filter by tenant   (ASVS v5.0.0-8.2.2)</div>
+<div class="note">Every requirement gets a line with <b>number · verdict · evidence (file:line) ·
+measurement with counter-check</b>. Listed is not checked: a number without a verdict is a gap. Deviations
+are recorded with a reason in <code>docs/security.md</code> — never silently. The OWASP Top 10 serve only
+as a quick view for people.</div>
+
+<!-- ============================================================ PRINCIPLES -->
+<h2 id="principles"><span class="nr">08</span>Principles that apply everywhere</h2>
+<p class="lede">Short version of <code>template/docs/agent-ground-rules.md</code>,
+<code>template/docs/steering.md</code> and <code>template/global-CLAUDE.md</code>.</p>
+<div class="rules">
+  <div class="rule"><b>One truth per thing</b>What is written in one place is written nowhere else. Every duplicate is an upkeep duty.</div>
+  <div class="rule"><b>Evidence, not assertion</b>Fact · assumption · assessment · don't know — kept cleanly apart.</div>
+  <div class="rule"><b>Questions as a choice</b>Recommendation first, and one line of consequence per option — including what makes it irreversible.</div>
+  <div class="rule"><b>Nothing goes outside</b>No accounts, purchases or messages without the owner.</div>
+  <div class="rule"><b>Counter-check</b>A test that was never red checks nothing.</div>
+  <div class="rule"><b>Own tree, own DB</b>Parallel runs never share a worktree, database or files.</div>
+  <div class="rule"><b>Delete only throwaway things</b>Everything else only after a dry run and approval.</div>
+  <div class="rule"><b>Size, not hours</b>S · M · L · XL; progress is computed by <code>plan/pace.sh</code>.</div>
+</div>
+<div class="note">Whatever went wrong once gets a guard that prevents it the next time —
+quiet as long as nothing happens. A guard that goes off all the time gets switched off.</div>
+
+<!-- ============================================================ STAGES -->
+<h2 id="stages"><span class="nr">09</span>Introduction in stages</h2>
+<p class="lede">Not everything on the first day. Every part of the package came from an incident; it is set
+up only once that reason exists in your own project too. You move up a stage when a trigger occurs —
+not by the calendar. In detail: <code>docs/stages.md</code>.</p>
+<div class="figure">
+<svg viewBox="0 0 900 350" role="img" aria-label="Four adoption stages as a staircase: 1 lead, builder, reviewer, plan; 2 worktrees, test slot, counter-check, brief files; 3 candidate, batch run, journeys, merge skill; 4 mods, hooks, second machine, consultant">
+  <defs><marker id="st-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="tip-accent"/></marker></defs>
+  <rect x="20"  y="234" width="200" height="100" rx="8" class="green"/>
+  <rect x="235" y="174" width="200" height="160" rx="8" class="agent"/>
+  <rect x="450" y="114" width="200" height="220" rx="8" class="agent"/>
+  <rect x="665" y="54"  width="215" height="280" rx="8" class="fable"/>
+  <text x="34" y="258" class="bold" style="font-size:14px">1 · first week</text>
+  <text x="34" y="278" class="small">lead, builder, reviewer</text>
+  <text x="34" y="294" class="small">plan, status, decisions</text>
+  <text x="34" y="310" class="small">session end</text>
+  <text x="34" y="326" class="small">one builder at a time</text>
+  <text x="249" y="198" class="bold" style="font-size:14px">2 · parallel and safe</text>
+  <text x="249" y="218" class="small">own worktrees</text>
+  <text x="249" y="234" class="small">test slot, throwaway DB</text>
+  <text x="249" y="250" class="small">counter-check as a duty</text>
+  <text x="249" y="266" class="small">briefs as files</text>
+  <text x="464" y="138" class="bold" style="font-size:14px">3 · merge in bundles</text>
+  <text x="464" y="158" class="small">candidate of up to 6 branches</text>
+  <text x="464" y="174" class="small">batch run with sum check</text>
+  <text x="464" y="190" class="small">journeys (user journeys)</text>
+  <text x="464" y="206" class="small">skill /merge</text>
+  <text x="679" y="78" class="bold" style="font-size:14px">4 · tools</text>
+  <text x="679" y="98" class="small">mods (board, limit band …)</text>
+  <text x="679" y="114" class="small">project and global hooks</text>
+  <text x="679" y="130" class="small">second machine, mailbox</text>
+  <text x="679" y="146" class="small">consultant with fresh eyes</text>
+  <text x="679" y="166" class="small">each part only with a reason</text>
+  <path d="M120,228 C120,200 160,190 228,190" class="arrow-accent" marker-end="url(#st-tip)"/>
+  <path d="M335,168 C335,140 375,130 443,130" class="arrow-accent" marker-end="url(#st-tip)"/>
+  <path d="M550,108 C550,80 590,70 658,70" class="arrow-accent" marker-end="url(#st-tip)"/>
+  <text x="20" y="150" class="small">Trigger: you wait for</text>
+  <text x="20" y="166" class="small">a builder although a</text>
+  <text x="20" y="182" class="small">second slice would be free</text>
+  <text x="235" y="90" class="small">Trigger: several branches</text>
+  <text x="235" y="106" class="small">done at once; green alone,</text>
+  <text x="235" y="122" class="small">red together</text>
+  <text x="450" y="30" class="small">Trigger: lost track of the</text>
+  <text x="450" y="46" class="small">agents; a rule broken again</text>
+  <text x="450" y="62" class="small">despite memory</text>
+</svg>
+</div>
+<div class="note"><b>Principle:</b> set nothing up that has no reason yet. Whoever sets up the batch run or
+mods on the first day maintains something that protects nothing yet. Per stage, <code>docs/stages.md</code>
+names the files, the triggers and what <b>not</b> to bring forward; the agents <code>product</code>,
+<code>architect</code>, <code>legal</code> and <code>app</code> come when needed, independent of the stage.</div>
+
+<!-- ============================================================ PACKAGE -->
+<h2 id="package"><span class="nr">10</span>What is in the package</h2>
+<p class="lede">Copy according to <code>docs/setup.md</code>: one part globally to
+<code>~/.claude/</code>, the rest into the project folder.</p>
+<div class="card"><pre class="tree"><b>README.html</b>                     <i>this overview</i>
+<b>README.md</b>                       <i>short entry page (shown by GitHub)</i>
+<b>docs/setup.md</b>                   <i>step by step on a new machine</i>
+<b>docs/stages.md</b>                  <i>what is set up in which adoption stage</i>
+<b>mods/</b>                           <i>six mods → ~/.claude/mods/   (mods/README.md)</i>
+<b>template/</b>
+  global-CLAUDE.md              <i>→ ~/.claude/CLAUDE.md</i>
+  global-settings.json          <i>→ ~/.claude/settings.json (merge)</i>
+  CLAUDE.md                     <i>signpost in the project</i>
+  gitignore                     <i>→ .gitignore in the project (from the first commit)</i>
+  .claude/agents/               <i>builder, reviewer, architect, product, legal, app, consultant</i>
+  .claude/skills/               <i>merge, project-plan, session-end</i>
+  .claude/hooks/                <i>after-edit, pre-commit, plan-reminder (+ global/)</i>
+  .claude/settings.json         <i>permissions and hooks of the project</i>
+  docs/                         <i>workflow, agent-ground-rules, brief-requirements, models, steering,</i>
+                                <i>mailbox + post.sh, infrastructure, status-/decisions-template,</i>
+                                <i>owasp, security (example lines),</i>
+                                <i>machine (WSL, memory), supply-chain (npm),</i>
+                                <i>empty templates: architecture, glossary, legal-open</i>
+  docs/scripts/                 <i>test-slot, throwaway-db, start-gate, batch-run, backup, night-run,</i>
+                                <i>clone, measure-memory</i>
+  plan/                         <i>tasks.json (example), build-plan.py, check-plan.sh, pace.sh,</i>
+                                <i>journeys-template.json, example report and preview</i>
+  memory/                       <i>30 rules with their reason → the project's memory folder</i></pre></div>
+
+<footer>
+  Starter package "solo-agent-workflow" · all examples invented · spots to adjust carry the comment
+  <code>ADJUST:</code> — list them with <code>grep -rn ADJUST</code>.
+</footer>
+</main>
+</body>
+</html>

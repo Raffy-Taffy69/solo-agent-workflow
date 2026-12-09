@@ -1,0 +1,6 @@
+{
+  "name": "agent-alarm",
+  "version": "0.2.0",
+  "description": "Notice and sound as soon as a project agent finishes its report with RESULT, VERDICT, CUT or DECISION, and when a running agent is stuck by a fixed rule. Paths: hooks/config.ts.",
+  "types": "./types/index.d.ts"
+}

@@ -1,0 +1,32 @@
+<!-- Memory index. Loaded in every session: one line per rule, keep it short.
+     New rule = new file in the same format + one line here. First check whether an existing one covers it. -->
+- [Lead orchestrates](lead-orchestrates.md) — routine to subagents with a fixed output path; the big picture with the owner.
+- [Agent runs stay subagents](agent-runs-stay-subagents.md) — no separate sessions; the result comes back in the same turn.
+- [File briefs before start](file-briefs-before-start.md) — commit the file in work/lead/ first, then start the agent with a pointer.
+- [Worktree during agent runs](worktree-during-agent-runs.md) — do not touch the territory of running runs; "clean" applies to the start, not the runtime.
+- [Parallel sessions in the same folder](parallel-sessions-same-folder.md) — attribute foreign changes first, never commit blindly.
+- [Start free slices yourself](start-free-slices-yourself.md) — without asking, within capacity; at most two migrations in parallel.
+- [Free only after decisions grep](free-only-after-decisions-grep.md) — read the whole note + grep <nr> docs/decisions.md; deferrals are often only there.
+- [Decisions are status, not an argument](decisions-are-status-not-argument.md) — re-assess new input on its merits, never "you decided so".
+- [Questions only via the lead](questions-only-via-lead.md) — other sessions never ask the owner themselves.
+- [Choices with a way back](choices-with-way-back.md) — for each option, say what makes it irreversible.
+- [Sign-off as HTML preview](signoff-as-html-preview.md) — only for big things (new screens, design); rules one by one; into the plan right away.
+- [Reconcile drafts before presenting](reconcile-drafts-before-presenting.md) — read parallel drafts for the same screen against each other first.
+- [Questions to outsiders as a questionnaire](questions-to-outsiders-as-questionnaire.md) — one row per sub-question, drop-down lists, a "Why" column; the owner sends it.
+- [Consultant during absence](consultant-during-absence.md) — reversible matters and wordings only with approval per absence; the rest onto the morning list.
+- [Keep working when the owner is away](keep-working-when-owner-away.md) — handover without /clear, never end a turn without an alarm.
+- [Report only what is new](report-only-what-is-new.md) — do not retell what was recorded and approved.
+- [Reports into the plan](reports-into-the-plan.md) — reports and sign-off lists as plan/reports/*.html, publish them right away.
+- [Send images as image files](send-images-as-image-files.md) — HTML with embedded images shows only source; send images individually.
+- [No images with a choice menu](no-images-with-choice-menu.md) — an open choice menu hides images; first ask "at the computer?".
+- [Clear and subagents](clear-and-subagents.md) — item 0 before /clear; "completed" does not mean dead; no successor while the old one lives.
+- [Waiting agent hangs silently](waiting-agent-hangs-silently.md) — after its test run ends, read the report and send it on with a list of what is left.
+- [Wait loops with a time limit](wait-loops-with-time-limit.md) — endless loops keep finished agents on the board as "running".
+- [Save usage: short runs](save-usage-short-runs.md) — fix-up = new run, lead starts fresh after every merge, read only excerpts.
+- [Follow-ups into the module](follow-ups-into-the-module.md) — a/b/c items get module and block of the parent slice.
+- [Search the plan before a new module](search-plan-before-new-module.md) — search with keywords of the subject before something counts as "missing".
+- [Do not blindly trust the mailbox monitor](do-not-blindly-trust-mailbox-monitor.md) — before every "I'm waiting", query post.sh new yourself.
+- [Dev server after merge](dev-server-after-merge.md) — restart it yourself if approved; stop it only via the port.
+- [No access to real personal data](no-access-to-real-personal-data.md) — from the first real user on, only sample data or redacted excerpts.
+- [Third-party test accounts](third-party-test-accounts.md) — the owner creates them; test environment free after approval, live never.
+- [Crash: memory and git](crash-memory-and-git.md) — measure memory before large waves; git fsck after a crash.

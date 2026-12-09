@@ -1,0 +1,99 @@
+{
+  "env": {
+    "CLAUDE_CODE_PLUGIN_DIRS": "<home>/.claude/mods/pipeline-board:<home>/.claude/mods/limit-band:<home>/.claude/mods/agent-alarm:<home>/.claude/mods/decision-box:<home>/.claude/mods/guardrail:<home>/.claude/mods/engine-room"
+  },
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch",
+      "PushNotification",
+      "Bash(cat *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(ls *)",
+      "Bash(wc *)",
+      "Bash(grep *)",
+      "Bash(rg *)",
+      "Bash(diff *)",
+      "Bash(cmp -s *)",
+      "Bash(stat *)",
+      "Bash(jq *)",
+      "Bash(date*)",
+      "Bash(echo *)",
+      "Bash(printf *)",
+      "Bash(curl -sI *)",
+      "Bash(curl -sSI *)",
+      "Bash(curl -s -o /dev/null *)",
+      "Bash(openssl s_client *)",
+      "Bash(openssl x509 *)"
+    ]
+  },
+  "model": "opus",
+  "advisorModel": "opus",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
+  "language": "english",
+  "autoCompactEnabled": true,
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true,
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/sound.sh 'Windows Notify System Generic.wav'",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/sound.sh 'Windows Notify Messaging.wav'",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/guard-destructive.sh",
+            "timeout": 10,
+            "statusMessage": "Guard rule checks command"
+          }
+        ]
+      },
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/sound.sh 'Windows Notify Messaging.wav'",
+            "async": true
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh",
+    "padding": 0
+  },
+  "enabledPlugins": {
+    "claude-md-management@claude-plugins-official": true,
+    "context7@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true
+  }
+}
